@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Fondo animado */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #00bfa6;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 8s infinite linear;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0) translateX(0); }
+            to { transform: translateY(-120vh) translateX(20px); }
+        }
+
+        /* Reloj */
+        .reloj-box {
+            background: #111;
+            padding: 20px 35px;
+            border-radius: 14px;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid #00bfa6;
+            box-shadow: 0 0 25px rgba(0,255,200,0.25);
+            width: fit-content;
+            margin: 20px auto;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            height: calc(100vh - 120px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #111;
+            border-right: 2px solid #00bfa6;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            color: #00bfa6;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .tema {
+            background: #222;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tema:hover {
+            background: #00bfa6;
+            color: black;
+        }
+
+        /* Contenido */
+        .contenido {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .contenido h2 {
+            color: #00bfa6;
+            font-size: 28px;
+        }
+
+        .contenido p {
+            line-height: 1.6;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .volver {
+            display: block;
+            margin: 20px auto;
+            width: fit-content;
+            padding: 12px 20px;
+            background: #00bfa6;
+            color: black;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Fondo animado -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Reloj -->
+    <div class="reloj-box" id="reloj">Cargando hora...</div>
+
+    <!-- Layout principal -->
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>📚 Biblioteca</h2>
+
+            <!-- TEMAS ORIGINALES -->
+            <div class="tema" onclick="mostrar('tecnologia')">Historia de la Tecnología</div>
+            <div class="tema" onclick="mostrar('informatica')">Historia de la Informática</div>
+            <div class="tema" onclick="mostrar('internet')">Historia de Internet</div>
+            <div class="tema" onclick="mostrar('inventos')">Inventos Importantes</div>
+            <div class="tema" onclick="mostrar('programacion')">Historia de la Programación</div>
+            <div class="tema" onclick="mostrar('curiosidades')">Curiosidades Tecnológicas</div>
+            <div class="tema" onclick="mostrar('videojuegos')">Historia de los Videojuegos</div>
+            <div class="tema" onclick="mostrar('redes')">Historia de las Redes Sociales</div>
+            <div class="tema" onclick="mostrar('ia')">Historia de la Inteligencia Artificial</div>
+            <div class="tema" onclick="mostrar('ciberseguridad')">Ciberseguridad</div>
+
+            <!-- NUEVAS SECCIONES -->
+            <div class="tema" onclick="mostrar('inteligencia')">Inteligencia (Concepto)</div>
+            <div class="tema" onclick="mostrar('smartphones')">Evolución de los Smartphones</div>
+            <div class="tema" onclick="mostrar('robotica')">Historia de la Robótica</div>
+            <div class="tema" onclick="mostrar('sistemas')">Sistemas Operativos</div>
+            <div class="tema" onclick="mostrar('windows')">Historia de Windows</div>
+            <div class="tema" onclick="mostrar('apple')">Historia de Apple</div>
+            <div class="tema" onclick="mostrar('linux')">Historia de Linux</div>
+            <div class="tema" onclick="mostrar('espacial')">Exploración Espacial</div>
+            <div class="tema" onclick="mostrar('hardware')">Hardware y Componentes</div>
+            <div class="tema" onclick="mostrar('redesCom')">Redes y Comunicaciones</div>
+            <div class="tema" onclick="mostrar('matematicas')">Matemáticas Computacionales</div>
+            <div class="tema" onclick="mostrar('telecom')">Telecomunicaciones</div>
+            <div class="tema" onclick="mostrar('nano')">Nanotecnología</div>
+            <div class="tema" onclick="mostrar('bio')">Biotecnología</div>
+            <div class="tema" onclick="mostrar('cibercrimen')">Cibercrimen</div>
+            <div class="tema" onclick="mostrar('blockchain')">Blockchain y Criptomonedas</div>
+            <div class="tema" onclick="mostrar('bigdata')">Big Data</div>
+            <div class="tema" onclick="mostrar('psicoTec')">Psicología de la Tecnología</div>
+        </div>
+
+        <!-- Contenido -->
+        <div class="contenido" id="contenido">
+            <h2>Bienvenido a la Biblioteca Digital</h2>
+            <p>Selecciona un tema en la columna izquierda para explorar información interesante sobre tecnología, informática, historia digital y más.</p>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="volver">⬅ Volver</a>
+
+    <script>
+        /* Reloj */
+        function actualizarReloj() {
+            const ahora = new Date();
+            document.getElementById("reloj").innerText = ahora.toLocaleTimeString();
+        }
+        setInterval(actualizarReloj, 1000);
+
+        /* Partículas */
+        const particles = document.getElementById("particles");
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement("div");
+            p.classList.add("particle");
+            p.style.left = Math.random() * 100 + "vw";
+            p.style.top = Math.random() * 100 + "vh";
+            p.style.animationDuration = 6 + Math.random() * 6 + "s";
+            p.style.opacity = 0.3 + Math.random() * 0.7;
+            particles.appendChild(p);
+        }
+
+        /* OBJETO DE TEMAS — LISTO PARA PEGAR TEXTOS LARGOS */
+        const temas = {
+            tecnologia: `
+    <h2>Historia de la Tecnología</h2>
+
+    <p>La historia de la tecnología es el estudio de cómo los seres humanos han creado herramientas, máquinas y sistemas para mejorar su vida. Desde las primeras piedras talladas hasta la inteligencia artificial moderna, la tecnología ha sido el motor principal del desarrollo humano.</p>
+
+    <h3>Etapas principales</h3>
+
+    <h4>1. Prehistoria</h4>
+    <p>Las primeras herramientas aparecieron hace más de 2.5 millones de años. Entre los avances más importantes se encuentran:</p>
+    <ul>
+        <li>Herramientas de piedra</li>
+        <li>Control del fuego</li>
+        <li>Lanzas y armas primitivas</li>
+        <li>Agujas de hueso</li>
+        <li>Cuerdas y tejidos básicos</li>
+    </ul>
+
+    <h4>2. Antigüedad</h4>
+    <p>Las grandes civilizaciones desarrollaron tecnologías fundamentales:</p>
+    <ul>
+        <li>La rueda (Mesopotamia)</li>
+        <li>La escritura</li>
+        <li>Matemáticas y geometría</li>
+        <li>Acueductos romanos</li>
+        <li>Papel, pólvora y brújula (China)</li>
+    </ul>
+
+    <h4>3. Edad Media</h4>
+    <p>Aunque se considera una época lenta, hubo grandes avances:</p>
+    <ul>
+        <li>La imprenta de Gutenberg</li>
+        <li>Molinos de agua y viento</li>
+        <li>Relojes mecánicos</li>
+        <li>Mejoras en agricultura</li>
+    </ul>
+
+    <h4>4. Revolución Industrial</h4>
+    <p>Entre 1750 y 1900 surgieron inventos que transformaron el mundo:</p>
+    <ul>
+        <li>Máquina de vapor</li>
+        <li>Ferrocarril</li>
+        <li>Electricidad</li>
+        <li>Bombilla</li>
+        <li>Motor de combustión interna</li>
+    </ul>
+
+    <h4>5. Siglo XX</h4>
+    <p>La era electrónica dio origen a la tecnología moderna:</p>
+    <ul>
+        <li>Computadoras</li>
+        <li>Transistores</li>
+        <li>Circuitos integrados</li>
+        <li>Satélites</li>
+        <li>Internet</li>
+        <li>Teléfonos móviles</li>
+    </ul>
+
+    <h4>6. Siglo XXI</h4>
+    <p>Hoy vivimos en la era digital, caracterizada por:</p>
+    <ul>
+        <li>Inteligencia artificial</li>
+        <li>Smartphones</li>
+        <li>Redes sociales</li>
+        <li>Computación en la nube</li>
+        <li>Realidad virtual</li>
+        <li>Nanotecnología</li>
+        <li>Biotecnología</li>
+    </ul>
+
+    <h3>Importancia de la tecnología</h3>
+    <p>La tecnología ha permitido mejorar la salud, la comunicación, el transporte, la educación y la calidad de vida. También ha impulsado la ciencia, la economía y la globalización.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Britannica – History of Technology</li>
+        <li>Computer History Museum</li>
+        <li>Science News – Evolution of Technology</li>
+        <li>Wikipedia – History of Technology</li>
+    </ul>
+`,
+
+            informatica: `
+    <h2>Historia de la Informática</h2>
+
+    <p>La historia de la informática es el recorrido de cómo los seres humanos han creado máquinas y sistemas capaces de procesar información. Su evolución combina matemáticas, ingeniería, electrónica y lógica, dando origen a las computadoras modernas.</p>
+
+    <h3>1. Orígenes matemáticos (siglo XIX)</h3>
+    <p>La informática nace de ideas matemáticas y lógicas.</p>
+    <ul>
+        <li><strong>Ada Lovelace (1843):</strong> escribió el primer algoritmo de la historia.</li>
+        <li><strong>George Boole (1854):</strong> creó la lógica booleana, base del funcionamiento digital.</li>
+    </ul>
+
+    <h3>2. Primeras máquinas programables (1930–1945)</h3>
+    <ul>
+        <li><strong>Alan Turing (1936):</strong> propuso la “Máquina de Turing”, modelo teórico de toda computadora.</li>
+        <li><strong>Zuse Z3 (1941):</strong> primera computadora programable y automática.</li>
+    </ul>
+
+    <h3>3. Computadoras electrónicas (1946–1955)</h3>
+    <ul>
+        <li><strong>ENIAC (1946):</strong> primera computadora electrónica de propósito general.</li>
+        <li><strong>UNIVAC I (1951):</strong> primera computadora comercial.</li>
+    </ul>
+
+    <h3>4. Transistores y circuitos integrados (1956–1970)</h3>
+    <p>El transistor reemplazó los tubos de vacío, permitiendo computadoras más pequeñas y rápidas.</p>
+    <ul>
+        <li>Transistor (1947)</li>
+        <li>Circuito integrado (1958)</li>
+    </ul>
+
+    <h3>5. Microprocesadores y computadoras personales (1970–1990)</h3>
+    <ul>
+        <li><strong>Intel 4004 (1971):</strong> primer microprocesador.</li>
+        <li><strong>Apple I (1976):</strong> primera computadora personal accesible.</li>
+        <li><strong>IBM PC (1981):</strong> estándar de la informática moderna.</li>
+    </ul>
+
+    <h3>6. La era del software y los sistemas operativos</h3>
+    <ul>
+        <li><strong>Windows 95:</strong> popularizó la interfaz gráfica.</li>
+        <li><strong>Linux (1991):</strong> sistema operativo libre y base de Android.</li>
+    </ul>
+
+    <h3>7. Internet y la globalización digital (1990–2000)</h3>
+    <p>La informática se expandió con la llegada de Internet, el correo electrónico, la web y los navegadores.</p>
+
+    <h3>8. Siglo XXI: informática moderna</h3>
+    <ul>
+        <li>Inteligencia artificial</li>
+        <li>Computación en la nube</li>
+        <li>Smartphones</li>
+        <li>Redes sociales</li>
+        <li>Big Data</li>
+        <li>Realidad virtual</li>
+    </ul>
+
+    <h3>Importancia de la informática</h3>
+    <p>La informática es esencial para la ciencia, la medicina, la educación, la comunicación, la economía y prácticamente todas las áreas de la vida moderna.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Computer History Museum</li>
+        <li>Britannica – History of Computers</li>
+        <li>IBM Archives</li>
+        <li>Wikipedia – History of Computing</li>
+    </ul>
+`,
+
+            internet: `
+    <h2>Historia de Internet</h2>
+
+    <p>Internet es la red global que conecta a miles de millones de dispositivos en todo el mundo. Su historia comienza como un proyecto militar y termina convirtiéndose en la mayor revolución tecnológica de la humanidad.</p>
+
+    <h3>1. Origen militar: ARPANET (1969)</h3>
+    <p>Internet nació como <strong>ARPANET</strong>, un proyecto del Departamento de Defensa de Estados Unidos para conectar computadoras a larga distancia.</p>
+
+    <h3>2. Primeras conexiones</h3>
+    <ul>
+        <li>Primer mensaje enviado: “LO” (falló antes de completar “LOGIN”).</li>
+        <li>Universidades como UCLA y Stanford fueron las primeras en conectarse.</li>
+    </ul>
+
+    <h3>3. Protocolos fundamentales (1970–1980)</h3>
+    <ul>
+        <li><strong>TCP/IP (1983):</strong> protocolo que permitió la comunicación universal entre redes.</li>
+        <li>Se acuña el término “Internet”.</li>
+    </ul>
+
+    <h3>4. Nace la World Wide Web (1991)</h3>
+    <p>Tim Berners-Lee creó la <strong>WWW</strong>, el primer navegador y el lenguaje HTML.</p>
+
+    <h3>5. Expansión global (1995–2005)</h3>
+    <ul>
+        <li>Primeros buscadores (Yahoo!, Altavista).</li>
+        <li>Nace Google (1998).</li>
+        <li>Comercio electrónico: Amazon, eBay.</li>
+    </ul>
+
+    <h3>6. Web 2.0 (2005–2015)</h3>
+    <p>Internet se vuelve social e interactiva.</p>
+    <ul>
+        <li>Facebook, YouTube, Twitter</li>
+        <li>Blogs, wikis, foros</li>
+        <li>Aplicaciones móviles</li>
+    </ul>
+
+    <h3>7. Internet actual</h3>
+    <ul>
+        <li>Redes sociales</li>
+        <li>Streaming</li>
+        <li>Computación en la nube</li>
+        <li>Inteligencia artificial</li>
+        <li>Internet de las cosas (IoT)</li>
+    </ul>
+
+    <h3>Importancia de Internet</h3>
+    <p>Internet transformó la comunicación, la educación, el comercio, el entretenimiento y la forma en que las personas interactúan en el mundo moderno.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Internet Society – History of the Internet</li>
+        <li>W3C – World Wide Web</li>
+        <li>Computer History Museum</li>
+        <li>Wikipedia – History of the Internet</li>
+    </ul>
+`,
+
+            inventos: `
+    <h2>Inventos Importantes</h2>
+
+    <p>Los inventos han sido motores fundamentales del progreso humano. Cada avance tecnológico ha transformado la forma en que vivimos, trabajamos, nos comunicamos y entendemos el mundo. A continuación se presentan algunos de los inventos más influyentes de la historia y su impacto en la humanidad.</p>
+
+    <h3>1. La rueda (aprox. 3500 a.C.)</h3>
+    <p>Considerada uno de los inventos más importantes de la historia. Permitió el transporte, el comercio y el desarrollo de maquinaria básica.</p>
+
+    <h3>2. La escritura (aprox. 3200 a.C.)</h3>
+    <p>Creada en Mesopotamia, permitió registrar información, leyes, comercio y conocimiento. Es la base de la civilización.</p>
+
+    <h3>3. La imprenta (1440)</h3>
+    <p>Inventada por Johannes Gutenberg. Revolucionó la difusión del conocimiento, permitió la educación masiva y aceleró la ciencia.</p>
+
+    <h3>4. La electricidad (siglo XIX)</h3>
+    <p>El descubrimiento y control de la electricidad permitió la creación de motores, iluminación, telecomunicaciones y la tecnología moderna.</p>
+
+    <h3>5. El teléfono (1876)</h3>
+    <p>Inventado por Alexander Graham Bell. Transformó la comunicación humana al permitir conversaciones a distancia en tiempo real.</p>
+
+    <h3>6. La bombilla (1879)</h3>
+    <p>Thomas Edison popularizó la iluminación eléctrica, cambiando la vida nocturna y la productividad humana.</p>
+
+    <h3>7. El automóvil (1886)</h3>
+    <p>Karl Benz creó el primer automóvil moderno. Revolucionó el transporte, la industria y la movilidad global.</p>
+
+    <h3>8. El avión (1903)</h3>
+    <p>Los hermanos Wright lograron el primer vuelo controlado. Hoy la aviación conecta al mundo entero.</p>
+
+    <h3>9. La computadora (siglo XX)</h3>
+    <p>Desde ENIAC hasta las computadoras personales, este invento transformó la ciencia, la comunicación y la vida cotidiana.</p>
+
+    <h3>10. Internet (1969–1991)</h3>
+    <p>La mayor revolución tecnológica de la historia moderna. Conecta a miles de millones de personas y dispositivos.</p>
+
+    <h3>11. El smartphone (2007)</h3>
+    <p>El iPhone popularizó los teléfonos inteligentes, integrando cámara, internet, GPS, apps y redes sociales en un solo dispositivo.</p>
+
+    <h3>12. La inteligencia artificial (siglo XXI)</h3>
+    <p>La IA permite que las máquinas aprendan, razonen y tomen decisiones. Está presente en medicina, transporte, educación y más.</p>
+
+    <h3>Impacto de los inventos en la humanidad</h3>
+    <ul>
+        <li>Mejoran la calidad de vida</li>
+        <li>Impulsan la economía</li>
+        <li>Transforman la comunicación</li>
+        <li>Facilitan el acceso al conocimiento</li>
+        <li>Revolucionan la ciencia y la medicina</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Britannica – Greatest Inventions</li>
+        <li>Smithsonian Institution – History of Invention</li>
+        <li>National Geographic – Human Innovations</li>
+        <li>Wikipedia – List of Inventions</li>
+    </ul>
+`,
+
+            programacion: `
+    <h2>Historia de la Programación</h2>
+
+    <p>La historia de la programación es el recorrido de cómo los seres humanos han creado lenguajes y métodos para dar instrucciones a las máquinas. Desde los primeros algoritmos hasta los lenguajes modernos, la programación ha sido clave para el desarrollo de la informática.</p>
+
+    <h3>1. Los primeros algoritmos (siglo XIX)</h3>
+    <p>La programación comenzó antes de que existieran las computadoras.</p>
+    <ul>
+        <li><strong>Ada Lovelace (1843):</strong> escribió el primer algoritmo para la máquina analítica de Babbage.</li>
+        <li>Es considerada la primera programadora de la historia.</li>
+    </ul>
+
+    <h3>2. Programación mecánica (1900–1940)</h3>
+    <p>Las primeras máquinas usaban tarjetas perforadas para ejecutar instrucciones.</p>
+    <ul>
+        <li>Herman Hollerith creó máquinas tabuladoras para el censo de 1890.</li>
+        <li>Estas tarjetas se usaron hasta los años 70.</li>
+    </ul>
+
+    <h3>3. Primeros lenguajes de programación (1950–1960)</h3>
+    <p>Con la llegada de las computadoras electrónicas surgieron los primeros lenguajes formales.</p>
+    <ul>
+        <li><strong>Fortran (1957):</strong> primer lenguaje de alto nivel, creado para cálculos científicos.</li>
+        <li><strong>COBOL (1959):</strong> diseñado para negocios y administración.</li>
+        <li><strong>LISP (1958):</strong> primer lenguaje para inteligencia artificial.</li>
+    </ul>
+
+    <h3>4. Lenguajes estructurados (1970–1980)</h3>
+    <p>Se introdujeron conceptos modernos como funciones, bloques y estructuras de control.</p>
+    <ul>
+        <li><strong>C (1972):</strong> uno de los lenguajes más influyentes de la historia.</li>
+        <li><strong>Pascal (1970):</strong> usado para enseñanza.</li>
+        <li><strong>Smalltalk (1972):</strong> precursor de la programación orientada a objetos.</li>
+    </ul>
+
+    <h3>5. Programación orientada a objetos (1980–2000)</h3>
+    <p>Los lenguajes comenzaron a modelar el mundo real mediante objetos.</p>
+    <ul>
+        <li><strong>C++ (1985):</strong> extensión de C con clases y objetos.</li>
+        <li><strong>Java (1995):</strong> “escribe una vez, ejecuta en cualquier lugar”.</li>
+        <li><strong>Python (1991):</strong> lenguaje simple, potente y muy popular hoy.</li>
+    </ul>
+
+    <h3>6. Programación web y móvil (2000–2015)</h3>
+    <ul>
+        <li><strong>JavaScript:</strong> se convierte en el lenguaje dominante de la web.</li>
+        <li><strong>PHP:</strong> impulsa sitios dinámicos.</li>
+        <li><strong>Swift (2014):</strong> lenguaje moderno para iOS.</li>
+    </ul>
+
+    <h3>7. Programación moderna (2015–actualidad)</h3>
+    <p>Hoy la programación se enfoca en seguridad, velocidad y paralelismo.</p>
+    <ul>
+        <li><strong>Rust:</strong> seguro y rápido.</li>
+        <li><strong>Go:</strong> eficiente para servidores.</li>
+        <li><strong>Kotlin:</strong> lenguaje oficial para Android.</li>
+    </ul>
+
+    <h3>Importancia de la programación</h3>
+    <p>La programación permite crear software, aplicaciones, sistemas operativos, videojuegos, inteligencia artificial y prácticamente toda la tecnología moderna.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Computer History Museum – Programming Languages</li>
+        <li>IEEE Computer Society</li>
+        <li>Britannica – History of Programming</li>
+        <li>Wikipedia – History of Programming Languages</li>
+    </ul>
+`,
+
+            curiosidades: `
+    <h2>Curiosidades Tecnológicas</h2>
+
+    <p>La tecnología está llena de datos sorprendentes, inventos inesperados y hechos curiosos que muestran cómo ha evolucionado el mundo digital.</p>
+
+    <h3>1. El primer disco duro</h3>
+    <p>El primer disco duro de IBM (1956) almacenaba solo <strong>5 MB</strong> y era del tamaño de un refrigerador.</p>
+
+    <h3>2. El primer mensaje de texto</h3>
+    <p>El primer SMS enviado en 1992 decía: <strong>“Merry Christmas”</strong>.</p>
+
+    <h3>3. Google no siempre se llamó Google</h3>
+    <p>Su nombre original era <strong>BackRub</strong>.</p>
+
+    <h3>4. El WiFi no significa nada</h3>
+    <p>No es una abreviatura. Fue un nombre comercial elegido por sonar bien.</p>
+
+    <h3>5. El primer sitio web aún existe</h3>
+    <p>El primer sitio creado por Tim Berners-Lee en 1991 sigue en línea.</p>
+
+    <h3>6. El primer mouse</h3>
+    <p>Fue inventado por Douglas Engelbart en 1964 y estaba hecho de madera.</p>
+
+    <h3>7. El primer videojuego</h3>
+    <p>“Tennis for Two” (1958) se considera uno de los primeros videojuegos de la historia.</p>
+
+    <h3>8. El primer correo electrónico</h3>
+    <p>Ray Tomlinson envió el primer email en 1971. El mensaje era algo como “QWERTYUIOP”.</p>
+
+    <h3>9. La primera cámara digital</h3>
+    <p>Creada por Kodak en 1975, pesaba 3.6 kg y tenía 0.01 megapíxeles.</p>
+
+    <h3>10. El primer dominio registrado</h3>
+    <p>El primer dominio de Internet fue <strong>symbolics.com</strong> en 1985.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Smithsonian – Tech History</li>
+        <li>Computer History Museum</li>
+        <li>National Geographic – Technology Facts</li>
+        <li>Wikipedia – Tech Curiosities</li>
+    </ul>
+`,
+
+            videojuegos: `
+    <h2>Historia de los Videojuegos</h2>
+
+    <p>La historia de los videojuegos es una de las más fascinantes del mundo tecnológico. Desde simples experimentos científicos hasta mundos virtuales complejos, los videojuegos han evolucionado hasta convertirse en una de las industrias más grandes del entretenimiento.</p>
+
+    <h3>1. Los inicios (1950–1960)</h3>
+    <p>Los primeros videojuegos surgieron como experimentos en laboratorios universitarios.</p>
+    <ul>
+        <li><strong>Tennis for Two (1958):</strong> creado por William Higinbotham, considerado uno de los primeros videojuegos.</li>
+        <li><strong>Spacewar! (1962):</strong> desarrollado en el MIT, influyó en los primeros arcades.</li>
+    </ul>
+
+    <h3>2. La era de los arcades (1970)</h3>
+    <p>Los videojuegos se volvieron comerciales.</p>
+    <ul>
+        <li><strong>Pong (1972):</strong> de Atari, primer éxito masivo.</li>
+        <li>Máquinas recreativas en bares y centros comerciales.</li>
+    </ul>
+
+    <h3>3. La primera generación de consolas (1972–1980)</h3>
+    <ul>
+        <li><strong>Magnavox Odyssey (1972):</strong> primera consola doméstica.</li>
+        <li>Cartuchos intercambiables comienzan a aparecer.</li>
+    </ul>
+
+    <h3>4. La crisis de los videojuegos (1983)</h3>
+    <p>El mercado se saturó con juegos de baja calidad, provocando una caída masiva en ventas.</p>
+
+    <h3>5. Renacimiento con Nintendo (1985)</h3>
+    <ul>
+        <li><strong>Nintendo Entertainment System (NES):</strong> salvó la industria.</li>
+        <li>Surgen franquicias icónicas: Mario, Zelda, Metroid.</li>
+    </ul>
+
+    <h3>6. La era de los 16 bits (1990)</h3>
+    <ul>
+        <li><strong>Super Nintendo</strong> y <strong>Sega Genesis</strong>.</li>
+        <li>Mejoras en gráficos, sonido y jugabilidad.</li>
+    </ul>
+
+    <h3>7. Revolución 3D (1995–2005)</h3>
+    <ul>
+        <li><strong>PlayStation (1994):</strong> populariza los juegos en CD.</li>
+        <li><strong>Nintendo 64 (1996):</strong> introduce mundos 3D como Mario 64.</li>
+        <li><strong>Xbox (2001):</strong> Microsoft entra al mercado.</li>
+    </ul>
+
+    <h3>8. La era moderna (2005–actualidad)</h3>
+    <ul>
+        <li><strong>PlayStation 4/5</strong>, <strong>Xbox One/Series</strong>, <strong>Nintendo Switch</strong>.</li>
+        <li>Realidad virtual, juegos online, mundos abiertos.</li>
+        <li>Industria supera al cine y la música combinados.</li>
+    </ul>
+
+    <h3>Impacto cultural</h3>
+    <p>Los videojuegos influyen en el arte, la música, la educación, la ciencia y la cultura popular. También han generado comunidades globales y deportes electrónicos (eSports).</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Smithsonian – History of Video Games</li>
+        <li>Computer History Museum – Gaming Timeline</li>
+        <li>IGN – Video Game History</li>
+        <li>Wikipedia – History of Video Games</li>
+    </ul>
+`,
+
+            redes: `
+    <h2>Historia de las Redes Sociales</h2>
+
+    <p>Las redes sociales han transformado la comunicación humana, permitiendo que personas de todo el mundo se conecten, compartan información y formen comunidades digitales. Su evolución ha sido rápida y profundamente influyente.</p>
+
+    <h3>1. Los primeros intentos (1990–2000)</h3>
+    <ul>
+        <li><strong>SixDegrees (1997):</strong> considerada la primera red social moderna.</li>
+        <li>Permitía crear perfiles y listas de amigos.</li>
+    </ul>
+
+    <h3>2. La era de los pioneros (2000–2005)</h3>
+    <ul>
+        <li><strong>MySpace (2003):</strong> primera red social masiva.</li>
+        <li><strong>LinkedIn (2003):</strong> enfocada en profesionales.</li>
+        <li><strong>Hi5:</strong> muy popular en Latinoamérica.</li>
+    </ul>
+
+    <h3>3. Facebook y la revolución social (2004–2010)</h3>
+    <p>Facebook redefinió la forma de interactuar en línea.</p>
+    <ul>
+        <li>Perfiles detallados</li>
+        <li>Noticias en tiempo real</li>
+        <li>Fotos, videos, grupos y páginas</li>
+    </ul>
+
+    <h3>4. Redes visuales y móviles (2010–2015)</h3>
+    <ul>
+        <li><strong>Instagram (2010):</strong> fotos y estilo visual.</li>
+        <li><strong>Snapchat (2011):</strong> contenido efímero.</li>
+        <li><strong>Pinterest (2010):</strong> inspiración visual.</li>
+    </ul>
+
+    <h3>5. La era del video corto (2016–actualidad)</h3>
+    <ul>
+        <li><strong>TikTok (2016):</strong> domina el contenido corto.</li>
+        <li><strong>YouTube:</strong> sigue siendo la plataforma de video más grande.</li>
+    </ul>
+
+    <h3>Impacto de las redes sociales</h3>
+    <ul>
+        <li>Cambian la comunicación global</li>
+        <li>Influyen en política, cultura y economía</li>
+        <li>Crean nuevas profesiones (influencers)</li>
+        <li>Transforman el marketing digital</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Social Media History – Pew Research</li>
+        <li>Internet Society</li>
+        <li>Wikipedia – History of Social Media</li>
+    </ul>
+`,
+
+            ia: `
+    <h2>Historia de la Inteligencia Artificial</h2>
+
+    <p>La inteligencia artificial (IA) es la rama de la informática que busca crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana, como aprender, razonar, reconocer patrones o tomar decisiones. Su historia combina matemáticas, lógica, computación y neurociencia.</p>
+
+    <h3>1. Orígenes conceptuales (antes de 1950)</h3>
+    <p>La idea de máquinas pensantes aparece en mitos, literatura y filosofía.</p>
+    <ul>
+        <li><strong>Autómatas griegos:</strong> máquinas mecánicas que imitaban seres vivos.</li>
+        <li><strong>Siglo XVII:</strong> Descartes y Leibniz imaginan máquinas racionales.</li>
+        <li><strong>1920:</strong> Karel Čapek introduce la palabra “robot”.</li>
+    </ul>
+
+    <h3>2. Alan Turing y el inicio formal (1950)</h3>
+    <p>En 1950, Turing publica “Computing Machinery and Intelligence” y propone el <strong>Test de Turing</strong> para evaluar si una máquina puede imitar la inteligencia humana.</p>
+
+    <h3>3. Nacimiento oficial de la IA (1956)</h3>
+    <p>La IA nace como disciplina en la <strong>Conferencia de Dartmouth</strong>, organizada por John McCarthy, Marvin Minsky y otros pioneros.</p>
+    <ul>
+        <li>Se acuña el término “Artificial Intelligence”.</li>
+        <li>Se crean los primeros programas capaces de resolver problemas matemáticos.</li>
+    </ul>
+
+    <h3>4. Primeros avances (1956–1970)</h3>
+    <ul>
+        <li><strong>Logic Theorist:</strong> primer programa que demuestra teoremas.</li>
+        <li><strong>ELIZA (1966):</strong> primer chatbot.</li>
+        <li><strong>Shakey (1969):</strong> primer robot móvil inteligente.</li>
+    </ul>
+
+    <h3>5. Primer invierno de la IA (1974–1980)</h3>
+    <p>La falta de potencia computacional y expectativas exageradas provocaron recortes de financiamiento.</p>
+
+    <h3>6. Sistemas expertos (1980–1990)</h3>
+    <p>La IA resurge con programas capaces de tomar decisiones en áreas específicas.</p>
+    <ul>
+        <li><strong>XCON:</strong> sistema experto de DEC.</li>
+        <li>Aplicaciones en medicina, industria y finanzas.</li>
+    </ul>
+
+    <h3>7. Aprendizaje automático (1990–2010)</h3>
+    <p>La IA evoluciona hacia algoritmos que aprenden de datos.</p>
+    <ul>
+        <li>Redes neuronales</li>
+        <li>Árboles de decisión</li>
+        <li>Máquinas de soporte vectorial</li>
+    </ul>
+
+    <h3>8. Aprendizaje profundo (2010–actualidad)</h3>
+    <p>El deep learning revoluciona la IA gracias a grandes cantidades de datos y GPUs.</p>
+    <ul>
+        <li><strong>2012:</strong> AlexNet gana ImageNet y marca un antes y un después.</li>
+        <li><strong>2016:</strong> AlphaGo vence al campeón mundial de Go.</li>
+        <li><strong>2020–2024:</strong> modelos de lenguaje avanzados y visión artificial.</li>
+    </ul>
+
+    <h3>Aplicaciones actuales</h3>
+    <ul>
+        <li>Asistentes virtuales</li>
+        <li>Autos autónomos</li>
+        <li>Diagnóstico médico</li>
+        <li>Traducción automática</li>
+        <li>Reconocimiento facial</li>
+        <li>Robótica avanzada</li>
+    </ul>
+
+    <h3>Impacto de la IA</h3>
+    <p>La IA transforma industrias completas, automatiza tareas, mejora la medicina, impulsa la ciencia y redefine la interacción entre humanos y máquinas.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Stanford – History of AI</li>
+        <li>MIT – Artificial Intelligence Timeline</li>
+        <li>IBM – AI Research</li>
+        <li>Wikipedia – History of Artificial Intelligence</li>
+    </ul>
+`,
+
+            ciberseguridad: `
+    <h2>Ciberseguridad</h2>
+
+    <p>La ciberseguridad es el conjunto de prácticas, tecnologías y procesos diseñados para proteger sistemas, redes, dispositivos y datos contra ataques digitales. Es una de las áreas más importantes del mundo moderno debido al crecimiento del Internet y la digitalización.</p>
+
+    <h3>1. ¿Qué protege la ciberseguridad?</h3>
+    <ul>
+        <li>Datos personales</li>
+        <li>Infraestructura crítica</li>
+        <li>Redes y servidores</li>
+        <li>Aplicaciones y sistemas operativos</li>
+        <li>Identidad digital</li>
+    </ul>
+
+    <h3>2. Tipos de amenazas</h3>
+    <ul>
+        <li><strong>Malware:</strong> virus, troyanos, gusanos.</li>
+        <li><strong>Phishing:</strong> engaños para robar información.</li>
+        <li><strong>Ransomware:</strong> secuestro de datos.</li>
+        <li><strong>Ataques DDoS:</strong> saturación de servidores.</li>
+        <li><strong>Ingeniería social:</strong> manipulación psicológica.</li>
+    </ul>
+
+    <h3>3. Medidas de protección</h3>
+    <ul>
+        <li>Antivirus y firewalls</li>
+        <li>Contraseñas seguras</li>
+        <li>Autenticación de dos factores</li>
+        <li>Actualizaciones constantes</li>
+        <li>Copias de seguridad</li>
+    </ul>
+
+    <h3>4. Importancia de la ciberseguridad</h3>
+    <p>Protege la privacidad, evita pérdidas económicas, mantiene la estabilidad de empresas y gobiernos, y garantiza la seguridad digital de millones de personas.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Cybersecurity & Infrastructure Security Agency (CISA)</li>
+        <li>Kaspersky – Cybersecurity Basics</li>
+        <li>IBM Security</li>
+        <li>Wikipedia – Cybersecurity</li>
+    </ul>
+`,
+
+
+            /* NUEVOS TEMAS */
+            inteligencia: `<h2>Inteligencia</h2><p>Contenido largo aquí...</p>`,
+            smartphones: `
+    <h2>Evolución de los Smartphones</h2>
+
+    <p>Los smartphones son uno de los inventos más influyentes del siglo XXI. Combinan teléfono, cámara, GPS, internet, aplicaciones y herramientas de productividad en un solo dispositivo. Su evolución ha transformado la comunicación, el entretenimiento y la vida diaria.</p>
+
+    <h3>1. Primeros teléfonos móviles (1973–1990)</h3>
+    <ul>
+        <li><strong>1973:</strong> Martin Cooper realiza la primera llamada móvil con un Motorola DynaTAC.</li>
+        <li>Teléfonos grandes, pesados y con poca batería.</li>
+        <li>Solo permitían llamadas.</li>
+    </ul>
+
+    <h3>2. Era de los teléfonos “feature phones” (1990–2006)</h3>
+    <ul>
+        <li>Pantallas pequeñas y monocromáticas.</li>
+        <li>Mensajes SMS.</li>
+        <li>Juegos simples como Snake.</li>
+        <li>Primeras cámaras de baja resolución.</li>
+        <li>Marcas dominantes: Nokia, Motorola, Sony Ericsson.</li>
+    </ul>
+
+    <h3>3. Nacimiento del smartphone moderno (2007)</h3>
+    <p>El lanzamiento del <strong>iPhone</strong> en 2007 marcó un antes y un después.</p>
+    <ul>
+        <li>Pantalla táctil capacitiva.</li>
+        <li>Navegador web real.</li>
+        <li>Interfaz intuitiva.</li>
+        <li>App Store (2008).</li>
+    </ul>
+
+    <h3>4. Android y la competencia (2008–2015)</h3>
+    <ul>
+        <li><strong>Android (2008):</strong> sistema operativo abierto de Google.</li>
+        <li>Samsung, HTC, LG y Motorola adoptan Android.</li>
+        <li>Se popularizan las pantallas grandes y multitáctiles.</li>
+    </ul>
+
+    <h3>5. La era de las cámaras avanzadas (2015–2020)</h3>
+    <ul>
+        <li>Múltiples lentes (gran angular, telefoto, macro).</li>
+        <li>Modo retrato y fotografía computacional.</li>
+        <li>Grabación en 4K y 8K.</li>
+    </ul>
+
+    <h3>6. Smartphones actuales (2020–actualidad)</h3>
+    <ul>
+        <li>Pantallas OLED y 120 Hz.</li>
+        <li>Procesadores de alto rendimiento.</li>
+        <li>Inteligencia artificial integrada.</li>
+        <li>5G y conectividad avanzada.</li>
+        <li>Baterías de larga duración y carga rápida.</li>
+    </ul>
+
+    <h3>Impacto de los smartphones</h3>
+    <ul>
+        <li>Transformaron la comunicación global.</li>
+        <li>Crearon nuevas industrias (apps, redes sociales).</li>
+        <li>Revolucionaron la fotografía.</li>
+        <li>Facilitaron la educación y el trabajo remoto.</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>GSMA – Mobile History</li>
+        <li>Apple – iPhone Evolution</li>
+        <li>Android Developers – History</li>
+        <li>Wikipedia – Smartphone</li>
+    </ul>
+`,
+
+            robotica: `
+    <h2>Historia de la Robótica</h2>
+
+    <p>La robótica es la ciencia que diseña, construye y programa máquinas capaces de realizar tareas de forma automática. Su historia combina ingeniería, mecánica, electrónica e inteligencia artificial.</p>
+
+    <h3>1. Orígenes antiguos</h3>
+    <ul>
+        <li>Autómatas en Grecia y Egipto.</li>
+        <li>Máquinas mecánicas en China y el mundo árabe.</li>
+        <li>Relojes astronómicos medievales.</li>
+    </ul>
+
+    <h3>2. Siglo XVIII–XIX: máquinas automáticas</h3>
+    <ul>
+        <li>Autómatas de Jacques de Vaucanson.</li>
+        <li>Máquinas de escribir y calcular.</li>
+    </ul>
+
+    <h3>3. Siglo XX: nacimiento de la robótica moderna</h3>
+    <ul>
+        <li><strong>1920:</strong> Karel Čapek introduce la palabra “robot”.</li>
+        <li><strong>1942:</strong> Isaac Asimov formula las Tres Leyes de la Robótica.</li>
+        <li><strong>1954:</strong> George Devol crea el primer robot industrial.</li>
+    </ul>
+
+    <h3>4. Robots industriales (1960–1990)</h3>
+    <ul>
+        <li>Unimate: primer robot en fábricas.</li>
+        <li>Automatización en automotriz y manufactura.</li>
+    </ul>
+
+    <h3>5. Robots móviles e inteligentes (1990–2010)</h3>
+    <ul>
+        <li>Robots autónomos.</li>
+        <li>Primeros robots humanoides.</li>
+        <li>Robots exploradores en Marte.</li>
+    </ul>
+
+    <h3>6. Robótica moderna (2010–actualidad)</h3>
+    <ul>
+        <li>Robots humanoides avanzados.</li>
+        <li>Robots domésticos (aspiradoras, asistentes).</li>
+        <li>Robots quirúrgicos.</li>
+        <li>Robots con IA integrada.</li>
+    </ul>
+
+    <h3>Aplicaciones actuales</h3>
+    <ul>
+        <li>Industria</li>
+        <li>Medicina</li>
+        <li>Exploración espacial</li>
+        <li>Logística</li>
+        <li>Educación</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>IEEE Robotics</li>
+        <li>MIT Robotics Lab</li>
+        <li>NASA Robotics</li>
+        <li>Wikipedia – History of Robotics</li>
+    </ul>
+`,
+
+            sistemas: `
+    <h2>Sistemas Operativos</h2>
+
+    <p>Un sistema operativo (SO) es el software principal que administra el hardware de una computadora y permite que otros programas funcionen. Actúa como intermediario entre el usuario y la máquina, gestionando recursos, archivos, memoria y procesos.</p>
+
+    <h3>1. ¿Qué hace un sistema operativo?</h3>
+    <ul>
+        <li><strong>Gestiona el hardware:</strong> CPU, RAM, disco, dispositivos.</li>
+        <li><strong>Administra archivos:</strong> lectura, escritura y organización.</li>
+        <li><strong>Controla procesos:</strong> programas en ejecución.</li>
+        <li><strong>Proporciona interfaz:</strong> gráfica o por comandos.</li>
+        <li><strong>Garantiza seguridad:</strong> permisos, usuarios y protección.</li>
+    </ul>
+
+    <h3>2. Primeros sistemas operativos (1950–1970)</h3>
+    <p>Las primeras computadoras no tenían sistemas operativos. Los programas se ejecutaban directamente en la máquina.</p>
+    <ul>
+        <li><strong>Batch systems:</strong> procesamiento por lotes.</li>
+        <li><strong>UNIVAC y IBM 7090:</strong> primeros sistemas básicos.</li>
+    </ul>
+
+    <h3>3. Nacimiento de UNIX (1969)</h3>
+    <p>UNIX, creado por Ken Thompson y Dennis Ritchie, revolucionó la informática.</p>
+    <ul>
+        <li>Multitarea</li>
+        <li>Multiusuario</li>
+        <li>Base de muchos sistemas modernos (Linux, macOS)</li>
+    </ul>
+
+    <h3>4. Sistemas operativos personales (1980–2000)</h3>
+    <ul>
+        <li><strong>MS-DOS (1981):</strong> sistema por comandos.</li>
+        <li><strong>Windows (1985):</strong> interfaz gráfica.</li>
+        <li><strong>Mac OS (1984):</strong> pionero en interfaz visual.</li>
+        <li><strong>Linux (1991):</strong> sistema libre y de código abierto.</li>
+    </ul>
+
+    <h3>5. Sistemas operativos móviles (2007–actualidad)</h3>
+    <ul>
+        <li><strong>iOS (2007):</strong> introducido con el iPhone.</li>
+        <li><strong>Android (2008):</strong> sistema abierto y el más usado del mundo.</li>
+    </ul>
+
+    <h3>6. Sistemas operativos actuales</h3>
+    <ul>
+        <li>Windows 10/11</li>
+        <li>macOS</li>
+        <li>Linux (Ubuntu, Fedora, Debian)</li>
+        <li>Android</li>
+        <li>iOS</li>
+    </ul>
+
+    <h3>Importancia de los sistemas operativos</h3>
+    <p>Sin un sistema operativo, las computadoras y teléfonos no podrían funcionar. Son esenciales para la productividad, la comunicación, la seguridad y el uso cotidiano de la tecnología.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Computer History Museum – Operating Systems</li>
+        <li>IBM Archives</li>
+        <li>Linux Foundation</li>
+        <li>Wikipedia – Operating System</li>
+    </ul>
+`,
+
+            windows: `
+    <h2>Historia de Windows</h2>
+
+    <p>Windows es el sistema operativo más utilizado del mundo. Creado por Microsoft, ha evolucionado desde simples ventanas gráficas hasta plataformas avanzadas para computadoras, tablets y servidores.</p>
+
+    <h3>1. Windows 1.0 (1985)</h3>
+    <p>Primera versión con ventanas, mouse y aplicaciones básicas.</p>
+
+    <h3>2. Windows 3.x (1990–1992)</h3>
+    <ul>
+        <li>Interfaz más amigable.</li>
+        <li>Administrador de programas.</li>
+        <li>Popularización del PC.</li>
+    </ul>
+
+    <h3>3. Windows 95 (1995)</h3>
+    <p>Revolucionó la informática personal.</p>
+    <ul>
+        <li>Botón Inicio</li>
+        <li>Barra de tareas</li>
+        <li>Plug and Play</li>
+    </ul>
+
+    <h3>4. Windows XP (2001)</h3>
+    <p>Uno de los sistemas más exitosos de la historia.</p>
+    <ul>
+        <li>Estabilidad</li>
+        <li>Interfaz moderna</li>
+        <li>Gran compatibilidad</li>
+    </ul>
+
+    <h3>5. Windows Vista (2007)</h3>
+    <p>Introdujo Aero, pero tuvo problemas de rendimiento.</p>
+
+    <h3>6. Windows 7 (2009)</h3>
+    <p>Rápido, estable y muy popular.</p>
+
+    <h3>7. Windows 8 (2012)</h3>
+    <p>Interfaz táctil, pero poco aceptada.</p>
+
+    <h3>8. Windows 10 (2015)</h3>
+    <p>Unificación de plataformas, actualizaciones constantes.</p>
+
+    <h3>9. Windows 11 (2021)</h3>
+    <p>Diseño moderno, mejoras en productividad y gaming.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Microsoft – Windows History</li>
+        <li>Computer History Museum</li>
+        <li>Wikipedia – Microsoft Windows</li>
+    </ul>
+`,
+
+            apple: `
+    <h2>Historia de Apple</h2>
+
+    <p>Apple es una de las empresas tecnológicas más influyentes del mundo. Fundada en 1976 por Steve Jobs, Steve Wozniak y Ronald Wayne, revolucionó la informática personal, la música digital, los smartphones y el diseño tecnológico.</p>
+
+    <h3>1. Fundación de Apple (1976)</h3>
+    <p>La empresa nació en un garaje en California.</p>
+    <ul>
+        <li><strong>Apple I:</strong> primera computadora hecha a mano por Wozniak.</li>
+        <li>Vendida como una placa base sin carcasa ni monitor.</li>
+    </ul>
+
+    <h3>2. Apple II (1977)</h3>
+    <p>Primer gran éxito comercial de Apple.</p>
+    <ul>
+        <li>Color en pantalla</li>
+        <li>Carcasa completa</li>
+        <li>Popular en escuelas y negocios</li>
+    </ul>
+
+    <h3>3. Macintosh (1984)</h3>
+    <p>Revolucionó la informática con interfaz gráfica y mouse.</p>
+    <ul>
+        <li>Primer anuncio icónico “1984”.</li>
+        <li>Diseño amigable y fácil de usar.</li>
+    </ul>
+
+    <h3>4. Crisis y salida de Steve Jobs (1985–1996)</h3>
+    <p>Apple enfrentó problemas financieros y pérdida de innovación.</p>
+
+    <h3>5. Regreso de Steve Jobs (1997)</h3>
+    <p>Jobs regresa y transforma la empresa.</p>
+    <ul>
+        <li><strong>iMac (1998):</strong> diseño colorido y moderno.</li>
+        <li>Apple se salva de la quiebra.</li>
+    </ul>
+
+    <h3>6. La era de los dispositivos (2001–2010)</h3>
+    <ul>
+        <li><strong>iPod (2001):</strong> revoluciona la música digital.</li>
+        <li><strong>iTunes Store (2003):</strong> venta de música online.</li>
+        <li><strong>iPhone (2007):</strong> cambia la historia de los smartphones.</li>
+        <li><strong>App Store (2008):</strong> crea la economía de las apps.</li>
+        <li><strong>iPad (2010):</strong> populariza las tablets.</li>
+    </ul>
+
+    <h3>7. Apple moderna (2011–actualidad)</h3>
+    <ul>
+        <li>Apple Watch</li>
+        <li>AirPods</li>
+        <li>MacBooks con chips M1/M2/M3</li>
+        <li>Servicios: iCloud, Apple Music, Apple TV+</li>
+    </ul>
+
+    <h3>8. Innovación en diseño</h3>
+    <p>Apple es reconocida por su diseño minimalista, materiales premium y ecosistema integrado.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Apple – Official History</li>
+        <li>Computer History Museum</li>
+        <li>Biography – Steve Jobs</li>
+        <li>Wikipedia – Apple Inc.</li>
+    </ul>
+`,
+
+            linux: `
+    <h2>Historia de Linux</h2>
+
+    <p>Linux es un sistema operativo libre y de código abierto creado por Linus Torvalds en 1991. Hoy es uno de los sistemas más importantes del mundo, utilizado en servidores, supercomputadoras, teléfonos Android y dispositivos inteligentes.</p>
+
+    <h3>1. Origen del proyecto (1991)</h3>
+    <p>Linus Torvalds, estudiante finlandés, creó un kernel como hobby y lo publicó en Internet.</p>
+    <ul>
+        <li>Mensaje original: “Solo un hobby, no será grande y profesional”.</li>
+        <li>Comunidad global comienza a colaborar.</li>
+    </ul>
+
+    <h3>2. Filosofía del software libre</h3>
+    <p>Linux se basa en la idea de que el software debe ser libre para usar, modificar y distribuir.</p>
+    <ul>
+        <li>Licencia GPL de Richard Stallman.</li>
+        <li>Proyecto GNU aporta herramientas esenciales.</li>
+    </ul>
+
+    <h3>3. Primeras distribuciones (1993–2000)</h3>
+    <ul>
+        <li>Slackware</li>
+        <li>Debian</li>
+        <li>Red Hat</li>
+    </ul>
+
+    <h3>4. Linux en servidores (2000–2010)</h3>
+    <p>Linux se vuelve el sistema dominante en servidores por su estabilidad y seguridad.</p>
+
+    <h3>5. Android y Linux (2008)</h3>
+    <p>Android se basa en el kernel de Linux, convirtiéndolo en el sistema más usado del mundo.</p>
+
+    <h3>6. Linux moderno</h3>
+    <ul>
+        <li>Ubuntu</li>
+        <li>Fedora</li>
+        <li>Arch Linux</li>
+        <li>Kali Linux</li>
+    </ul>
+
+    <h3>7. ¿Por qué Linux es importante?</h3>
+    <ul>
+        <li>Es libre y gratuito.</li>
+        <li>Es seguro y estable.</li>
+        <li>Es usado en supercomputadoras.</li>
+        <li>Es base de Android.</li>
+        <li>Es altamente personalizable.</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Linux Foundation</li>
+        <li>GNU Project</li>
+        <li>Kernel.org</li>
+        <li>Wikipedia – Linux</li>
+    </ul>
+`,
+
+            espacial: `
+    <h2>Exploración Espacial</h2>
+
+    <p>La exploración espacial es el estudio y la investigación del espacio exterior mediante telescopios, sondas, satélites, naves tripuladas y robots. Representa uno de los mayores logros científicos de la humanidad.</p>
+
+    <h3>1. Primeros pasos (1940–1957)</h3>
+    <p>Después de la Segunda Guerra Mundial, los avances en cohetería permitieron los primeros intentos de alcanzar el espacio.</p>
+    <ul>
+        <li>Cohetes V2 (Alemania)</li>
+        <li>Investigaciones de Wernher von Braun y Serguéi Koroliov</li>
+    </ul>
+
+    <h3>2. La carrera espacial (1957–1975)</h3>
+    <ul>
+        <li><strong>1957:</strong> Sputnik 1, primer satélite artificial.</li>
+        <li><strong>1961:</strong> Yuri Gagarin, primer humano en el espacio.</li>
+        <li><strong>1969:</strong> Apolo 11, llegada del hombre a la Luna.</li>
+        <li>Competencia entre Estados Unidos y la Unión Soviética.</li>
+    </ul>
+
+    <h3>3. Exploración robótica (1970–1990)</h3>
+    <ul>
+        <li>Viking 1 y 2: primeras sondas en Marte.</li>
+        <li>Voyager 1 y 2: exploración del sistema solar exterior.</li>
+        <li>Telescopio espacial Hubble (1990).</li>
+    </ul>
+
+    <h3>4. Estaciones espaciales (1980–actualidad)</h3>
+    <ul>
+        <li>Mir (URSS)</li>
+        <li>Skylab (EE.UU.)</li>
+        <li>Estación Espacial Internacional (ISS)</li>
+    </ul>
+
+    <h3>5. Nueva era espacial (2000–actualidad)</h3>
+    <p>La exploración espacial se abre a empresas privadas.</p>
+    <ul>
+        <li>SpaceX</li>
+        <li>Blue Origin</li>
+        <li>Virgin Galactic</li>
+    </ul>
+
+    <h3>6. Misiones modernas</h3>
+    <ul>
+        <li>Rovers en Marte (Curiosity, Perseverance)</li>
+        <li>Artemis: regreso a la Luna</li>
+        <li>James Webb: telescopio espacial avanzado</li>
+        <li>Exploración de asteroides (OSIRIS-REx)</li>
+    </ul>
+
+    <h3>Importancia de la exploración espacial</h3>
+    <ul>
+        <li>Avances científicos</li>
+        <li>Desarrollo tecnológico</li>
+        <li>Comprensión del universo</li>
+        <li>Inspiración para nuevas generaciones</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>NASA – History</li>
+        <li>ESA – European Space Agency</li>
+        <li>SpaceX – Missions</li>
+        <li>Wikipedia – Space Exploration</li>
+    </ul>
+`,
+
+            hardware: `
+    <h2>Hardware y Componentes</h2>
+
+    <p>El hardware es la parte física de una computadora o dispositivo electrónico. Incluye todos los componentes que se pueden ver y tocar, como el procesador, la memoria, el disco duro, la tarjeta gráfica y más. Es esencial para que el software pueda funcionar.</p>
+
+    <h3>1. ¿Qué es el hardware?</h3>
+    <p>Es el conjunto de elementos físicos que forman un sistema informático. Sin hardware, el software no podría ejecutarse.</p>
+
+    <h3>2. Componentes principales de una computadora</h3>
+
+    <h4>Procesador (CPU)</h4>
+    <p>Es el “cerebro” del sistema. Ejecuta instrucciones y realiza cálculos.</p>
+
+    <h4>Memoria RAM</h4>
+    <p>Memoria temporal donde se almacenan datos mientras el sistema está en uso. A mayor RAM, mayor capacidad para multitarea.</p>
+
+    <h4>Disco duro o SSD</h4>
+    <p>Almacena datos de forma permanente. Los SSD son más rápidos que los discos duros tradicionales.</p>
+
+    <h4>Tarjeta gráfica (GPU)</h4>
+    <p>Procesa gráficos e imágenes. Es esencial para videojuegos, diseño y tareas de IA.</p>
+
+    <h4>Placa madre (Motherboard)</h4>
+    <p>Conecta todos los componentes del sistema.</p>
+
+    <h4>Fuente de poder (PSU)</h4>
+    <p>Proporciona energía a todos los componentes.</p>
+
+    <h4>Sistema de refrigeración</h4>
+    <p>Evita el sobrecalentamiento mediante ventiladores o refrigeración líquida.</p>
+
+    <h3>3. Periféricos</h3>
+    <ul>
+        <li><strong>Entrada:</strong> teclado, mouse, micrófono, escáner.</li>
+        <li><strong>Salida:</strong> monitor, impresora, altavoces.</li>
+        <li><strong>Entrada/Salida:</strong> pantallas táctiles, memorias USB.</li>
+    </ul>
+
+    <h3>4. Hardware móvil</h3>
+    <p>Los smartphones y tablets usan hardware miniaturizado:</p>
+    <ul>
+        <li>Procesadores ARM</li>
+        <li>Cámaras múltiples</li>
+        <li>Sensores (giroscopio, acelerómetro, GPS)</li>
+        <li>Baterías de litio</li>
+    </ul>
+
+    <h3>5. Evolución del hardware</h3>
+    <ul>
+        <li>Transistores → Circuitos integrados → Microprocesadores</li>
+        <li>Discos duros → SSD → NVMe</li>
+        <li>GPUs básicas → GPUs avanzadas para IA</li>
+        <li>Computadoras grandes → Laptops → Smartphones</li>
+    </ul>
+
+    <h3>6. Hardware moderno</h3>
+    <ul>
+        <li>Chips de 3 nm</li>
+        <li>GPUs para inteligencia artificial</li>
+        <li>Memorias DDR5</li>
+        <li>Almacenamiento NVMe 4.0/5.0</li>
+        <li>Procesadores multinúcleo</li>
+    </ul>
+
+    <h3>Importancia del hardware</h3>
+    <p>El hardware determina la velocidad, capacidad y rendimiento de un sistema. Es fundamental para videojuegos, diseño, programación, inteligencia artificial y cualquier actividad digital.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Intel – Hardware Basics</li>
+        <li>AMD – Processor Architecture</li>
+        <li>Computer History Museum</li>
+        <li>Wikipedia – Computer Hardware</li>
+    </ul>
+`,
+
+            redesCom: `
+    <h2>Redes y Comunicaciones</h2>
+
+    <p>Las redes y comunicaciones son el conjunto de tecnologías, dispositivos y protocolos que permiten la transmisión de datos entre computadoras, teléfonos, servidores y otros dispositivos. Son la base del Internet y de toda la conectividad moderna.</p>
+
+    <h3>1. ¿Qué es una red?</h3>
+    <p>Una red es un conjunto de dispositivos conectados entre sí para compartir información y recursos.</p>
+
+    <h3>2. Tipos de redes</h3>
+    <ul>
+        <li><strong>LAN (Local Area Network):</strong> redes locales, como en casas o empresas.</li>
+        <li><strong>WAN (Wide Area Network):</strong> redes amplias, como Internet.</li>
+        <li><strong>MAN (Metropolitan Area Network):</strong> redes de ciudades.</li>
+        <li><strong>PAN (Personal Area Network):</strong> redes personales como Bluetooth.</li>
+    </ul>
+
+    <h3>3. Componentes de una red</h3>
+    <ul>
+        <li><strong>Router:</strong> dirige el tráfico entre redes.</li>
+        <li><strong>Switch:</strong> conecta dispositivos dentro de una red local.</li>
+        <li><strong>Modem:</strong> convierte señales digitales y analógicas.</li>
+        <li><strong>Access Point:</strong> permite conexiones WiFi.</li>
+        <li><strong>Cables:</strong> Ethernet, fibra óptica.</li>
+    </ul>
+
+    <h3>4. Protocolos de comunicación</h3>
+    <ul>
+        <li><strong>TCP/IP:</strong> base del Internet.</li>
+        <li><strong>HTTP/HTTPS:</strong> navegación web.</li>
+        <li><strong>FTP:</strong> transferencia de archivos.</li>
+        <li><strong>SMTP/IMAP:</strong> correo electrónico.</li>
+        <li><strong>DNS:</strong> convierte nombres en direcciones IP.</li>
+    </ul>
+
+    <h3>5. Medios de transmisión</h3>
+    <ul>
+        <li><strong>Cableado:</strong> cobre, coaxial, fibra óptica.</li>
+        <li><strong>Inalámbrico:</strong> WiFi, Bluetooth, radiofrecuencia.</li>
+        <li><strong>Satélites:</strong> comunicación global.</li>
+    </ul>
+
+    <h3>6. Seguridad en redes</h3>
+    <ul>
+        <li>Firewalls</li>
+        <li>Cifrado</li>
+        <li>VPN</li>
+        <li>Autenticación</li>
+        <li>Segmentación de redes</li>
+    </ul>
+
+    <h3>7. Redes modernas</h3>
+    <ul>
+        <li>5G y 6G</li>
+        <li>Redes definidas por software (SDN)</li>
+        <li>Internet de las cosas (IoT)</li>
+        <li>Redes de fibra óptica</li>
+    </ul>
+
+    <h3>Importancia de las redes</h3>
+    <p>Las redes permiten la comunicación global, el acceso a Internet, el trabajo remoto, la educación en línea, el comercio digital y la interconexión de millones de dispositivos.</p>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Cisco – Networking Basics</li>
+        <li>IEEE Communications Society</li>
+        <li>Internet Society</li>
+        <li>Wikipedia – Computer Network</li>
+    </ul>
+`,
+
+            matematicas: `
+    <h2>Matemáticas Computacionales</h2>
+
+    <p>Las matemáticas computacionales son el área que utiliza métodos matemáticos para resolver problemas mediante computadoras. Incluye algoritmos, lógica, teoría de números, álgebra, estadística y análisis numérico.</p>
+
+    <h3>1. ¿Qué estudian las matemáticas computacionales?</h3>
+    <ul>
+        <li>Algoritmos y eficiencia</li>
+        <li>Teoría de la computación</li>
+        <li>Criptografía</li>
+        <li>Estadística y probabilidad</li>
+        <li>Álgebra lineal</li>
+        <li>Cálculo numérico</li>
+    </ul>
+
+    <h3>2. Algoritmos</h3>
+    <p>Un algoritmo es un conjunto de pasos para resolver un problema. La eficiencia se mide en tiempo y espacio.</p>
+
+    <h3>3. Álgebra lineal</h3>
+    <p>Fundamental para gráficos, inteligencia artificial y simulaciones.</p>
+    <ul>
+        <li>Matrices</li>
+        <li>Vectores</li>
+        <li>Transformaciones</li>
+    </ul>
+
+    <h3>4. Probabilidad y estadística</h3>
+    <p>Base del aprendizaje automático y análisis de datos.</p>
+
+    <h3>5. Criptografía</h3>
+    <p>Usa teoría de números para proteger información.</p>
+
+    <h3>6. Aplicaciones</h3>
+    <ul>
+        <li>Inteligencia artificial</li>
+        <li>Simulaciones científicas</li>
+        <li>Videojuegos</li>
+        <li>Seguridad informática</li>
+        <li>Big Data</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>MIT – Computational Mathematics</li>
+        <li>Stanford – Algorithms</li>
+        <li>Wolfram MathWorld</li>
+        <li>Wikipedia – Computational Mathematics</li>
+    </ul>
+`,
+telecom: `
+    <h2>Telecomunicaciones</h2>
+
+    <p>Las telecomunicaciones son los sistemas que permiten transmitir información a distancia mediante señales eléctricas, ópticas o electromagnéticas. Son la base de la telefonía, Internet, radio, televisión y redes móviles.</p>
+
+    <h3>1. ¿Qué son las telecomunicaciones?</h3>
+    <p>Son la transmisión de datos entre dos o más puntos mediante tecnología.</p>
+
+    <h3>2. Historia de las telecomunicaciones</h3>
+    <ul>
+        <li><strong>Telégrafo (1837):</strong> primer sistema de comunicación eléctrica.</li>
+        <li><strong>Teléfono (1876):</strong> Alexander Graham Bell.</li>
+        <li><strong>Radio (1895):</strong> Marconi.</li>
+        <li><strong>Televisión (1927):</strong> transmisión de imágenes.</li>
+        <li><strong>Internet (1969):</strong> revolución digital.</li>
+        <li><strong>Telefonía móvil (1980–2000):</strong> redes 1G a 4G.</li>
+        <li><strong>5G (2019):</strong> alta velocidad y baja latencia.</li>
+    </ul>
+
+    <h3>3. Medios de transmisión</h3>
+    <ul>
+        <li>Cable coaxial</li>
+        <li>Fibra óptica</li>
+        <li>Ondas de radio</li>
+        <li>Satélites</li>
+    </ul>
+
+    <h3>4. Redes móviles</h3>
+    <ul>
+        <li><strong>1G:</strong> voz analógica.</li>
+        <li><strong>2G:</strong> SMS y voz digital.</li>
+        <li><strong>3G:</strong> Internet básico.</li>
+        <li><strong>4G:</strong> streaming y apps.</li>
+        <li><strong>5G:</strong> IoT, autos autónomos, realidad aumentada.</li>
+    </ul>
+
+    <h3>5. Aplicaciones modernas</h3>
+    <ul>
+        <li>Telefonía móvil</li>
+        <li>Internet global</li>
+        <li>Videollamadas</li>
+        <li>Streaming</li>
+        <li>Redes satelitales</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>IEEE Communications</li>
+        <li>ITU – International Telecommunication Union</li>
+        <li>Cisco – Networking</li>
+        <li>Wikipedia – Telecommunications</li>
+    </ul>
+`,
+
+            nano: `
+    <h2>Nanotecnología</h2>
+
+    <p>La nanotecnología es la ciencia que estudia, manipula y crea materiales y dispositivos a escala nanométrica (entre 1 y 100 nanómetros). A esta escala, los materiales tienen propiedades únicas que no presentan en tamaños mayores.</p>
+
+    <h3>1. ¿Qué es un nanómetro?</h3>
+    <p>Un nanómetro es la milmillonésima parte de un metro. Para entenderlo:</p>
+    <ul>
+        <li>Un cabello humano mide entre 80,000 y 100,000 nanómetros.</li>
+        <li>Un ADN mide 2 nanómetros de ancho.</li>
+    </ul>
+
+    <h3>2. Historia de la nanotecnología</h3>
+    <ul>
+        <li><strong>1959:</strong> Richard Feynman propone manipular átomos individualmente.</li>
+        <li><strong>1981:</strong> Se inventa el microscopio de efecto túnel.</li>
+        <li><strong>1990:</strong> IBM mueve átomos para formar el logo “IBM”.</li>
+        <li><strong>2000–actualidad:</strong> avances en medicina, electrónica y materiales.</li>
+    </ul>
+
+    <h3>3. Aplicaciones de la nanotecnología</h3>
+
+    <h4>Medicina</h4>
+    <ul>
+        <li>Nanopartículas para atacar células cancerígenas.</li>
+        <li>Nanorobots para liberar medicamentos.</li>
+        <li>Diagnósticos más precisos.</li>
+    </ul>
+
+    <h4>Electrónica</h4>
+    <ul>
+        <li>Chips más pequeños y rápidos.</li>
+        <li>Transistores de escala atómica.</li>
+        <li>Pantallas flexibles.</li>
+    </ul>
+
+    <h4>Materiales</h4>
+    <ul>
+        <li>Grafeno: material ultrarresistente y conductor.</li>
+        <li>Nanotubos de carbono.</li>
+        <li>Textiles repelentes al agua.</li>
+    </ul>
+
+    <h3>4. Riesgos y desafíos</h3>
+    <ul>
+        <li>Toxicidad de nanopartículas.</li>
+        <li>Impacto ambiental.</li>
+        <li>Regulación insuficiente.</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>National Nanotechnology Initiative</li>
+        <li>MIT – Nanoscience</li>
+        <li>Nature Nanotechnology</li>
+        <li>Wikipedia – Nanotechnology</li>
+    </ul>
+`,
+
+           bio: `
+    <h2>Biotecnología</h2>
+
+    <p>La biotecnología es la ciencia que utiliza organismos vivos, células o moléculas biológicas para crear productos y tecnologías que mejoran la vida humana. Combina biología, química, genética e ingeniería.</p>
+
+    <h3>1. Historia de la biotecnología</h3>
+    <ul>
+        <li><strong>Antigüedad:</strong> fermentación para pan, vino y cerveza.</li>
+        <li><strong>1953:</strong> descubrimiento del ADN por Watson y Crick.</li>
+        <li><strong>1973:</strong> primera manipulación genética.</li>
+        <li><strong>2003:</strong> secuenciación del genoma humano.</li>
+    </ul>
+
+    <h3>2. Áreas principales</h3>
+
+    <h4>Biotecnología roja (medicina)</h4>
+    <ul>
+        <li>Terapias génicas</li>
+        <li>Vacunas</li>
+        <li>Producción de insulina</li>
+        <li>Diagnósticos avanzados</li>
+    </ul>
+
+    <h4>Biotecnología verde (agricultura)</h4>
+    <ul>
+        <li>Cultivos resistentes a plagas</li>
+        <li>Mejoras genéticas</li>
+        <li>Biofertilizantes</li>
+    </ul>
+
+    <h4>Biotecnología blanca (industria)</h4>
+    <ul>
+        <li>Biocombustibles</li>
+        <li>Bioplásticos</li>
+        <li>Procesos industriales sostenibles</li>
+    </ul>
+
+    <h3>3. Aplicaciones modernas</h3>
+    <ul>
+        <li>Edición genética con CRISPR</li>
+        <li>Impresión 3D de tejidos</li>
+        <li>Medicina personalizada</li>
+        <li>Bioinformática</li>
+    </ul>
+
+    <h3>4. Riesgos y dilemas éticos</h3>
+    <ul>
+        <li>Manipulación genética humana</li>
+        <li>Impacto ambiental</li>
+        <li>Privacidad genética</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>NIH – Biotechnology</li>
+        <li>Nature Biotechnology</li>
+        <li>Genetics Home Reference</li>
+        <li>Wikipedia – Biotechnology</li>
+    </ul>
+`,
+
+            cibercrimen: `
+    <h2>Cibercrimen</h2>
+
+    <p>El cibercrimen es el conjunto de actividades delictivas que se realizan utilizando computadoras, redes o dispositivos digitales. A medida que la tecnología avanza, también lo hacen las técnicas de los delincuentes informáticos.</p>
+
+    <h3>1. ¿Qué es el cibercrimen?</h3>
+    <p>Es cualquier delito cometido a través de Internet o mediante sistemas informáticos.</p>
+
+    <h3>2. Tipos de cibercrimen</h3>
+    <ul>
+        <li><strong>Phishing:</strong> engaños para robar datos personales.</li>
+        <li><strong>Ransomware:</strong> secuestro de archivos a cambio de dinero.</li>
+        <li><strong>Malware:</strong> virus, troyanos, spyware.</li>
+        <li><strong>Robo de identidad:</strong> suplantación de personas.</li>
+        <li><strong>Fraudes financieros:</strong> estafas bancarias o compras falsas.</li>
+        <li><strong>Ataques DDoS:</strong> saturación de servidores.</li>
+        <li><strong>Hacking:</strong> acceso no autorizado a sistemas.</li>
+    </ul>
+
+    <h3>3. ¿Quiénes cometen cibercrimen?</h3>
+    <ul>
+        <li>Hackers maliciosos</li>
+        <li>Grupos organizados</li>
+        <li>Ciberdelincuentes individuales</li>
+        <li>Estafadores digitales</li>
+        <li>Actores estatales</li>
+    </ul>
+
+    <h3>4. Consecuencias del cibercrimen</h3>
+    <ul>
+        <li>Pérdida de dinero</li>
+        <li>Robo de información</li>
+        <li>Daños a empresas</li>
+        <li>Filtración de datos personales</li>
+        <li>Interrupción de servicios</li>
+    </ul>
+
+    <h3>5. Cómo prevenir el cibercrimen</h3>
+    <ul>
+        <li>Contraseñas seguras</li>
+        <li>Autenticación de dos factores</li>
+        <li>Antivirus actualizado</li>
+        <li>No abrir enlaces sospechosos</li>
+        <li>Copias de seguridad</li>
+        <li>Uso de VPN</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Europol – Cybercrime</li>
+        <li>FBI – Cyber Division</li>
+        <li>CISA – Cybersecurity</li>
+        <li>Wikipedia – Cybercrime</li>
+    </ul>
+`,
+
+            blockchain: `
+    <h2>Blockchain y Criptomonedas</h2>
+
+    <p>Blockchain es una tecnología de registro distribuido que permite almacenar información de forma segura, transparente y descentralizada. Las criptomonedas, como Bitcoin, utilizan esta tecnología para funcionar sin bancos ni intermediarios.</p>
+
+    <h3>1. ¿Qué es blockchain?</h3>
+    <p>Es una cadena de bloques donde cada bloque contiene información verificada y conectada criptográficamente al anterior.</p>
+
+    <h3>2. Características principales</h3>
+    <ul>
+        <li><strong>Descentralización:</strong> no depende de una entidad central.</li>
+        <li><strong>Transparencia:</strong> todos pueden ver las transacciones.</li>
+        <li><strong>Seguridad:</strong> usa criptografía avanzada.</li>
+        <li><strong>Inmutabilidad:</strong> los datos no pueden alterarse.</li>
+    </ul>
+
+    <h3>3. Historia de las criptomonedas</h3>
+    <ul>
+        <li><strong>2008:</strong> Satoshi Nakamoto publica el documento de Bitcoin.</li>
+        <li><strong>2009:</strong> se mina el primer bloque (Genesis Block).</li>
+        <li><strong>2015:</strong> nace Ethereum con contratos inteligentes.</li>
+        <li>Surgen miles de criptomonedas alternativas (altcoins).</li>
+    </ul>
+
+    <h3>4. ¿Qué es una criptomoneda?</h3>
+    <p>Es un activo digital que utiliza criptografía para asegurar transacciones y controlar su creación.</p>
+
+    <h3>5. Usos del blockchain</h3>
+    <ul>
+        <li>Pagos digitales</li>
+        <li>Contratos inteligentes</li>
+        <li>Identidad digital</li>
+        <li>Votaciones seguras</li>
+        <li>Logística y trazabilidad</li>
+        <li>Finanzas descentralizadas (DeFi)</li>
+    </ul>
+
+    <h3>6. Ventajas</h3>
+    <ul>
+        <li>Transacciones rápidas</li>
+        <li>Bajas comisiones</li>
+        <li>Seguridad criptográfica</li>
+        <li>Sin intermediarios</li>
+    </ul>
+
+    <h3>7. Riesgos</h3>
+    <ul>
+        <li>Volatilidad</li>
+        <li>Estafas y fraudes</li>
+        <li>Pérdida de claves privadas</li>
+        <li>Regulación incierta</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>Bitcoin.org – Whitepaper</li>
+        <li>Ethereum Foundation</li>
+        <li>MIT – Blockchain Research</li>
+        <li>Wikipedia – Blockchain</li>
+    </ul>
+`,
+
+            bigdata: `
+    <h2>Big Data</h2>
+
+    <p>Big Data se refiere al manejo y análisis de grandes volúmenes de datos que no pueden ser procesados con métodos tradicionales. Estos datos provienen de redes sociales, sensores, transacciones, dispositivos móviles y más.</p>
+
+    <h3>1. ¿Qué es Big Data?</h3>
+    <p>Es el conjunto de técnicas, tecnologías y procesos para almacenar, procesar y analizar enormes cantidades de información.</p>
+
+    <h3>2. Las 5 V del Big Data</h3>
+    <ul>
+        <li><strong>Volumen:</strong> cantidades masivas de datos.</li>
+        <li><strong>Velocidad:</strong> datos generados en tiempo real.</li>
+        <li><strong>Variedad:</strong> texto, imágenes, videos, sensores.</li>
+        <li><strong>Veracidad:</strong> calidad y confiabilidad de los datos.</li>
+        <li><strong>Valor:</strong> utilidad que se obtiene del análisis.</li>
+    </ul>
+
+    <h3>3. ¿De dónde proviene el Big Data?</h3>
+    <ul>
+        <li>Redes sociales</li>
+        <li>Compras en línea</li>
+        <li>GPS y dispositivos móviles</li>
+        <li>Sensores IoT</li>
+        <li>Cámaras y micrófonos</li>
+        <li>Registros médicos</li>
+    </ul>
+
+    <h3>4. Tecnologías de Big Data</h3>
+    <ul>
+        <li>Hadoop</li>
+        <li>Spark</li>
+        <li>NoSQL (MongoDB, Cassandra)</li>
+        <li>Data Lakes</li>
+        <li>Machine Learning</li>
+    </ul>
+
+    <h3>5. Aplicaciones del Big Data</h3>
+    <ul>
+        <li>Publicidad personalizada</li>
+        <li>Detección de fraudes</li>
+        <li>Medicina predictiva</li>
+        <li>Optimización de tráfico</li>
+        <li>Recomendaciones (Netflix, Amazon)</li>
+        <li>Análisis financiero</li>
+    </ul>
+
+    <h3>6. Riesgos y desafíos</h3>
+    <ul>
+        <li>Privacidad de datos</li>
+        <li>Seguridad informática</li>
+        <li>Sesgos algorítmicos</li>
+        <li>Uso indebido de información</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>IBM – Big Data Analytics</li>
+        <li>MIT – Data Science</li>
+        <li>Google Cloud – Big Data</li>
+        <li>Wikipedia – Big Data</li>
+    </ul>
+`,
+
+            psicoTec: `
+    <h2>Psicología de la Tecnología</h2>
+
+    <p>La psicología de la tecnología estudia cómo los dispositivos, redes sociales, videojuegos y herramientas digitales influyen en el comportamiento humano, las emociones, la atención y las relaciones sociales.</p>
+
+    <h3>1. ¿Qué analiza la psicología de la tecnología?</h3>
+    <ul>
+        <li>Cómo usamos la tecnología</li>
+        <li>Cómo afecta nuestra mente</li>
+        <li>Cómo cambia nuestras relaciones</li>
+        <li>Cómo influye en la productividad</li>
+        <li>Cómo modifica la identidad digital</li>
+    </ul>
+
+    <h3>2. Efectos positivos</h3>
+    <ul>
+        <li>Acceso a información</li>
+        <li>Comunicación global</li>
+        <li>Educación en línea</li>
+        <li>Herramientas de productividad</li>
+        <li>Comunidades de apoyo</li>
+    </ul>
+
+    <h3>3. Efectos negativos</h3>
+    <ul>
+        <li>Adicción a redes sociales</li>
+        <li>Ansiedad por notificaciones</li>
+        <li>Comparación social</li>
+        <li>Distracción y multitarea</li>
+        <li>Dependencia tecnológica</li>
+    </ul>
+
+    <h3>4. Psicología de las redes sociales</h3>
+    <p>Las redes sociales están diseñadas para captar atención mediante recompensas, notificaciones y contenido personalizado.</p>
+
+    <h3>5. Videojuegos y comportamiento</h3>
+    <ul>
+        <li>Mejoran reflejos y coordinación</li>
+        <li>Fomentan la creatividad</li>
+        <li>Pueden generar dependencia si se usan en exceso</li>
+    </ul>
+
+    <h3>6. Inteligencia artificial y mente humana</h3>
+    <p>La IA influye en decisiones, hábitos y percepciones mediante recomendaciones y automatización.</p>
+
+    <h3>7. Cómo usar la tecnología de forma saludable</h3>
+    <ul>
+        <li>Limitar tiempo en pantalla</li>
+        <li>Desactivar notificaciones innecesarias</li>
+        <li>Practicar descansos digitales</li>
+        <li>Usar tecnología con propósito</li>
+    </ul>
+
+    <h3>Bibliografía</h3>
+    <ul>
+        <li>APA – Psychology and Technology</li>
+        <li>MIT Media Lab</li>
+        <li>Stanford – Human-Technology Interaction</li>
+        <li>Wikipedia – Psychology of Technology</li>
+    </ul>
+`,
+
+        };
+
+        function mostrar(id) {
+            document.getElementById("contenido").innerHTML = temas[id];
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
